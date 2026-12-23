@@ -1,0 +1,23 @@
+{
+  "canvas": [
+    768,
+    768
+  ],
+  "crop": [
+    130,
+    1,
+    637,
+    750
+  ],
+  "moods": [
+    "normal",
+    "happy",
+    "angry",
+    "shy"
+  ],
+  "expressions": [
+    "happy",
+    "angry",
+    "shy"
+  ]
+}

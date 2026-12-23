@@ -1,0 +1,19 @@
+{
+  "hide": [
+    "eyebrow_L",
+    "eyebrow_R",
+    "eyelash_L",
+    "eyelash_R",
+    "eyewhite_L",
+    "eyewhite_R",
+    "irides_L",
+    "irides_R",
+    "mouth"
+  ],
+  "parts": {
+    "blush": "blush.png",
+    "brow": "brow.png",
+    "eyes": "eyes.png",
+    "mouth": "mouth.png"
+  }
+}

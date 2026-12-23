@@ -1,0 +1,9 @@
+{
+ "_说明": "唯一的 AI 配置源。复制本文件为 ai_config.json 后填写；换模型只需改 model 一项；auto = 自动取 models 目录里最新的 .gguf",
+ "llama_dir": "<在此填写你的 llama.cpp 目录，例如 D:\\AI\\llama-bin-win-cuda>",
+ "model": "auto",
+ "host": "127.0.0.1",
+ "port": 8081,
+ "args": "-ngl 24 -np 1 -c 2048 -b 512 -ub 128 -ctk q8_0 -ctv q8_0 -fa on -cram 512 -t 8 -tb 12 --prio 0",
+ "_参数说明": "-ngl 是上 GPU 的层数；想更快可调高到 26，爆显存就降到 22；其余参数别动"
+}

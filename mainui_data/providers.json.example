@@ -1,0 +1,13 @@
+{
+ "active": "local",
+ "list": [
+  {
+   "id": "local",
+   "name": "本地模型",
+   "kind": "local",
+   "baseUrl": "",
+   "model": "auto",
+   "apiKey": ""
+  }
+ ]
+}

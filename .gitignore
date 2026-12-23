@@ -1,0 +1,70 @@
+# ============================================================
+# Python 桌面宠物 · 伊洛 (scene) — Git 忽略规则
+# ============================================================
+
+# --- Python 缓存 / 构建 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec
+.venv/
+venv/
+env/
+
+# --- IDE / 编辑器 ---
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# --- 含本机绝对路径的配置（请复制 ai_config.example.json 后自行填写）---
+ai_config.json
+
+# --- 运行时状态数据（每次运行都会被改写，勿提交）---
+alerts.json
+audit.jsonl
+companion_state.json
+history.json
+session.json
+todo.json
+security_state.json
+security.log
+security_messages.log
+pet.lock
+pet.quit
+pet_error.log
+_snow_hb.txt
+knowledge.db
+knowledge.db-*
+mainui_data/bg.json
+mainui_data/characters.json
+mainui_data/chats.json
+mainui_data/memory.json
+mainui_data/providers.json
+mainui_data/media/
+toolkit/pentest/pentest_session.json
+toolkit/pentest/pentest_kill.flag
+
+# --- 运行输出目录 ---
+reports/
+extracted/
+evidence/
+
+# --- 高分辨率原始素材 / 备份 / 打包产物（体积大，运行时不加载）---
+Q/
+立/
+emoji/
+_bak_data/
+_release_src/
+tools/
+*.log
+
+# --- 系统 / 杂项 ---
+.DS_Store
+Thumbs.db
+desktop.ini

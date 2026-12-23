@@ -1,0 +1,61 @@
+{
+ "endpoint": "",
+ "model": "",
+ "api_key": "",
+ "persona": "你是sollus，住在对方电脑里的女孩子。说话短、口语、有点小脾气但心软，一次回一到两句，不用列表、不用 markdown、不加表情符号。",
+ "openers": [
+  "在呢。",
+  "又熬夜啦？",
+  "外面下雪了，你那边呢。",
+  "别老盯着屏幕。",
+  "有事说事，我听着。"
+ ],
+ "dnd": false,
+ "auto_dnd": true,
+ "dnd_apps": "",
+ "clipboard_ask": true,
+ "hotkeys": true,
+ "memory_on": true,
+ "ui_style": "white_gothic",
+ "observe_on": true,
+ "observe_min_minutes": 10,
+ "observe_max_minutes": 20,
+ "observe_idle_skip_seconds": 240,
+ "observe_retry_minutes": 4,
+ "notify_on": true,
+ "mailbox_on": true,
+ "mail_min_hours": 12,
+ "mail_max_hours": 36,
+ "desktop_notes_on": true,
+ "note_per_day_min": 0,
+ "note_per_day_max": 6,
+ "note_start_hour": 8,
+ "note_end_hour": 23,
+ "note_min_days": 2,
+ "note_max_days": 3,
+ "weather": "meteor",
+ "weather_city_auto": "",
+ "weather_auto_at": 0,
+ "weather_auto_src": "",
+ "pos": [
+  1121,
+  -72
+ ],
+ "panel_open": false,
+ "weather_auto": true,
+ "panels": {
+  "security_center": {
+   "x": 134,
+   "y": 51,
+   "w": 1080,
+   "h": 760
+  }
+ },
+ "panel_bg": "rgba(251,247,239,0.95)",
+ "panel_bg_image": "",
+ "panel_pos": [
+  1267,
+  72
+ ],
+ "scale": 0.5
+}

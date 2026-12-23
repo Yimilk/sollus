@@ -1,0 +1,164 @@
+{
+ "canvas": [
+  768,
+  768
+ ],
+ "order": [
+  "back_hair",
+  "footwear",
+  "neck",
+  "handwear",
+  "bottomwear",
+  "topwear",
+  "shawl_L",
+  "shawl_R",
+  "earwear",
+  "ears",
+  "face",
+  "nose",
+  "mouth",
+  "eyebrow_L",
+  "eyebrow_R",
+  "eyewhite_L",
+  "eyewhite_R",
+  "irides_L",
+  "irides_R",
+  "eyelash_L",
+  "eyelash_R",
+  "front_hair"
+ ],
+ "boxes": {
+  "back_hair": [
+   188,
+   47,
+   580,
+   533
+  ],
+  "footwear": [
+   331,
+   628,
+   437,
+   744
+  ],
+  "neck": [
+   364,
+   256,
+   414,
+   311
+  ],
+  "handwear": [
+   252,
+   348,
+   523,
+   527
+  ],
+  "bottomwear": [
+   253,
+   405,
+   516,
+   672
+  ],
+  "topwear": [
+   266,
+   283,
+   511,
+   466
+  ],
+  "earwear": [
+   300,
+   242,
+   479,
+   286
+  ],
+  "ears": [
+   244,
+   208,
+   527,
+   260
+  ],
+  "face": [
+   300,
+   103,
+   477,
+   289
+  ],
+  "nose": [
+   386,
+   242,
+   396,
+   253
+  ],
+  "mouth": [
+   383,
+   264,
+   398,
+   267
+  ],
+  "eyebrow_L": [
+   324,
+   189,
+   456,
+   202
+  ],
+  "eyebrow_R": [
+   324,
+   189,
+   456,
+   202
+  ],
+  "eyewhite_L": [
+   324,
+   208,
+   455,
+   245
+  ],
+  "eyewhite_R": [
+   324,
+   208,
+   455,
+   245
+  ],
+  "irides_L": [
+   334,
+   211,
+   445,
+   244
+  ],
+  "irides_R": [
+   334,
+   211,
+   445,
+   244
+  ],
+  "eyelash_L": [
+   311,
+   202,
+   468,
+   247
+  ],
+  "eyelash_R": [
+   311,
+   202,
+   468,
+   247
+  ],
+  "front_hair": [
+   277,
+   74,
+   492,
+   291
+  ],
+  "shawl_L": [
+   266,
+   293,
+   348,
+   466
+  ],
+  "shawl_R": [
+   432,
+   294,
+   511,
+   464
+  ]
+ }
+}

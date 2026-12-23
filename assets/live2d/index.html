@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html data-page-node-id="HvJRzGsQ7pisiIUvuRUdsQ" lang="zh-CN"><head data-page-node-id="04zOnXa9q95W1TXvCpx3Ao">
+<meta data-page-node-id="eUAO0CCzPmMkJyRbkBfHl3" charset="utf-8">
+<title data-page-node-id="Ns8Xu59fX7A9h1zJXxJnuv" data-pnid-children="yYQYOl0HANSiW5EsKlKmJH">sollus · 单皮套可动皮套（网页版）</title>
+<style data-page-node-id="xhOEkE2DluZHRE66S1bYzI" data-pnid-children="f4u1XgAjLE08JVQlZrO4nW">
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 768px; height: 768px; margin: -384px 0 0 -384px;
+  }
+  #stage img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .wrap { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #body { transform-origin: 50% 62%; }
+  #head { transform-origin: 50.6% 39%; }
+  .eyes { transform-origin: 50.6% 30.2%; }
+  #mouthwrap { transform-origin: 50.8% 34.5%; }
+  #hairback { transform-origin: 50% 40%; }
+  #hairfront { transform-origin: 50.6% 24%; }
+  /* 披肩挂点：左片靠脖子的右上角、右片左上角（画布坐标换算成百分比） */
+  #shawl_L { transform-origin: 45.3% 39.0%; }
+  #shawl_R { transform-origin: 56.3% 39.0%; }
+  #hint {
+    position: fixed; left: 12px; bottom: 10px; color: #6d6a63; opacity: .85;
+    font: 12px/1.6 "Microsoft YaHei", sans-serif; letter-spacing: .02em;
+    pointer-events: auto; z-index: 9;
+  }
+  #expr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #moods {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    display: flex; gap: 7px; z-index: 10;
+    font: 12.5px/1 "STSong", "Songti SC", "SimSun", serif; letter-spacing: .12em;
+    padding: 5px 7px; border-radius: 999px;
+    background: rgba(251, 247, 239, .9);
+    border: 1px solid rgba(150, 118, 60, .55);
+    box-shadow: 0 4px 14px rgba(60, 30, 30, .12);
+  }
+  #moods button {
+    background: rgba(255, 253, 249, .85); color: #6e5a4c;
+    border: 1px solid rgba(150, 118, 60, .35);
+    border-radius: 999px; padding: 5px 13px; cursor: pointer;
+    font: inherit; letter-spacing: .1em;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  #moods button:hover { border-color: rgba(150, 118, 60, .8); color: #7a1f2b; }
+  #moods button.on {
+    background: linear-gradient(135deg, #7a1f2b, #5c1420); color: #f6ecd8;
+    border-color: rgba(178, 140, 86, .9);
+  }
+</style>
+</head>
+<body data-page-node-id="RB5KCK1HJbmgg68QOS8HGl">
+<div data-page-node-id="9nv0tQ2ED5L6DUjz19Nmkh" id="stage">
+  <div data-page-node-id="8PDkko8bf5Fes1U8X0zys6" class="wrap" id="body">
+    <img data-page-node-id="Kpi8WhB1Jy4HzCXlI7WiaQ" id="hairback" src="parts/back_hair.png">
+    <img data-page-node-id="9cFLweniwHScczPRnWEjMv" src="parts/footwear.png">
+    <img data-page-node-id="zl3BzYfv7ADBHUbTajabKh" src="parts/neck.png">
+    <img data-page-node-id="BepkQe5zarivFeyb41TQdb" src="parts/handwear.png">
+    <img data-page-node-id="yQoI5GER8w6gtdS8hQ1uqP" src="parts/bottomwear.png">
+    <img data-page-node-id="s5O0iOh7ENAn4F2Y9qvMiq" src="parts/topwear.png">
+    <img id="shawl_L" src="parts/shawl_L.png">
+    <img id="shawl_R" src="parts/shawl_R.png">
+    <img data-page-node-id="KNTJqFFdC0iEIfdOJzxBTp" src="parts/earwear.png">
+    <img data-page-node-id="bffDOlTdF2rj0b0a9zDotE" src="parts/ears.png">
+    <div data-page-node-id="3HHdA7d6gjiMiEwQh75T50" class="wrap" id="head">
+      <img data-page-node-id="6xyOv2R7R9ADNEUMcU2HW1" src="parts/face.png">
+      <img data-page-node-id="9AWeJOVDlLR8rwifHvqByd" src="parts/nose.png">
+
+      <!-- normal 面部（换表情时隐藏） -->
+      <div data-page-node-id="W3DQt4CuW3cFFMXLGomaum" id="normal-face">
+        <div data-page-node-id="NAQwaHMNedtsyTygmPKU3X" id="mouthwrap"><img data-page-node-id="aKVWlhFWADo3IECQcYUjHs" id="mouth" src="parts/mouth.png"></div>
+        <img data-page-node-id="AeFeZ3VLhdfKuMCijjoheN" src="parts/eyebrow_L.png">
+        <img data-page-node-id="gyaBHP0WxdIAQqMgLFb1LL" src="parts/eyebrow_R.png">
+        <div data-page-node-id="ukmsQ01Iva6nB2DxC6vyJZ" class="wrap eyes" id="eyesL">
+          <img data-page-node-id="ytGTjmaerAkqGyCsdwLJRD" src="parts/eyewhite_L.png">
+          <img data-page-node-id="38owFdiqqzRwTK04Z6DMKm" id="irides_L" src="parts/irides_L.png">
+          <img data-page-node-id="x0TsVAn5D96eBcGD4EMQ49" src="parts/eyelash_L.png">
+        </div>
+        <div data-page-node-id="5njbVdY8sZWsZ5UxuH7Bbo" class="wrap eyes" id="eyesR">
+          <img data-page-node-id="HCoqrQ8MA8PPeRiAXygNVN" src="parts/eyewhite_R.png">
+          <img data-page-node-id="WS3IFvE81DHdDYvTZRuEO8" id="irides_R" src="parts/irides_R.png">
+          <img data-page-node-id="BkLiIjzW8dEIko9y5ccESI" src="parts/eyelash_R.png">
+        </div>
+      </div>
+
+      <div id="expr"></div>
+      <img data-page-node-id="Pq4D9IBlvNENIuE8Mvrcsn" id="hairfront" src="parts/front_hair.png">
+    </div>
+  </div>
+</div>
+<div id="moods">
+  <button data-mood="normal" class="on">平静</button>
+  <button data-mood="happy">开心</button>
+  <button data-mood="angry">生气</button>
+  <button data-mood="shy">害羞</button>
+</div>
+<div data-page-node-id="jr4LurHIYZ47zGwyOEV3zq" id="hint">拖我移动 · 看鼠标 · 点我说话 · 键盘 1–4 换情绪</div>
+
+<script data-page-node-id="pBaE0ifUDjRvH680QiYPz6" data-pnid-children="3dY0taPMIuMeEz7SUhPHmS">
+const stage = document.getElementById('stage');
+const bodyEl = document.getElementById('body');
+const headEl = document.getElementById('head');
+const hairback = document.getElementById('hairback');
+const hairfront = document.getElementById('hairfront');
+const eyesL = document.getElementById('eyesL'), eyesR = document.getElementById('eyesR');
+const mouthwrap = document.getElementById('mouthwrap');
+const shawlL = document.getElementById('shawl_L'), shawlR = document.getElementById('shawl_R');
+
+// ---------------- 情绪切换（单皮套换表情：只换眉/眼/嘴，身体不动） ----------------
+const normalFace = document.getElementById('normal-face');
+const exprEl = document.getElementById('expr');
+const MOODS = ['normal', 'happy', 'angry', 'shy'];
+const MOOD_PARTS = {
+  happy: ['blush', 'brow', 'eyes', 'mouth'],
+  angry: ['blush', 'brow', 'eyes', 'mouth'],
+  shy: ['blush', 'brow', 'eyes', 'mouth']
+};
+let mood = 'normal';
+function setMood(m) {
+  if (MOODS.indexOf(m) === -1) m = 'normal';
+  mood = m;
+  exprEl.innerHTML = '';
+  if (m === 'normal') {
+    normalFace.style.display = '';
+  } else {
+    normalFace.style.display = 'none';
+    MOOD_PARTS[m].forEach(function (role) {
+      const im = document.createElement('img');
+      im.src = 'expressions/' + m + '/' + role + '.png';
+      im.alt = '';
+      exprEl.appendChild(im);
+    });
+  }
+  document.querySelectorAll('#moods button').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-mood') === m);
+  });
+}
+document.querySelectorAll('#moods button').forEach(function (b) {
+  b.addEventListener('click', function () { setMood(b.getAttribute('data-mood')); });
+});
+window.addEventListener('keydown', function (e) {
+  const i = parseInt(e.key, 10);
+  if (i >= 1 && i <= MOODS.length) setMood(MOODS[i - 1]);
+});
+window.addEventListener('hashchange', function () { setMood(location.hash.slice(1)); });
+setMood(location.hash.slice(1) || 'normal');
+
+// ---------------- 拖动 ----------------
+let drag = null, ox = 0, oy = 0, px = 0, py = 0;
+stage.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY };
+  ox = px; oy = py;
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  px = ox + (e.clientX - drag.x);
+  py = oy + (e.clientY - drag.y);
+  stage.style.transform = `translate(${px}px, ${py}px)`;
+});
+stage.addEventListener('pointerup', () => { drag = null; });
+
+// ---------------- 鼠标追视 ----------------
+let mx = 0, my = 0;
+window.addEventListener('pointermove', (e) => {
+  const r = stage.getBoundingClientRect();
+  mx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+  my = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+});
+
+// ---------------- 眨眼 / 说话 ----------------
+let nextBlink = 2.5, blinkUntil = 0, talkUntil = 0;
+function blink() { blinkUntil = performance.now() + 130; }
+stage.addEventListener('click', () => {
+  blink();
+  talkUntil = performance.now() + 900;
+});
+
+const t0 = performance.now();
+function frame(now) {
+  const t = (now - t0) / 1000;
+  const lookX = Math.max(-1, Math.min(1, mx));
+  const lookY = Math.max(-1, Math.min(1, my));
+
+  // 呼吸
+  const breathe = Math.sin(t * 1.6);
+  bodyEl.style.transform = `translateY(${breathe * 2.2}px) scaleY(${1 + breathe * 0.006})`;
+
+  // 头部：底色小幅摆动 + 随鼠标轻轻侧过去（虹膜追视时脸也跟着偏一点）
+  const headDeg = Math.sin(t * 0.9) * 0.9 + lookX * 3.2;
+  const headDy = Math.sin(t * 1.6 + 0.4) * 1.0 + lookY * 1.0;
+  headEl.style.transform = `translateX(${lookX * 1.6}px) rotate(${headDeg}deg) translateY(${headDy}px)`;
+
+  // 头发飘动（也随视线轻微反向摆）
+  hairback.style.transform = `rotate(${Math.sin(t * 1.25) * 1.1 - lookX * 0.8}deg)`;
+  hairfront.style.transform = `rotate(${Math.sin(t * 1.45 + 0.7) * 0.8 - lookX * 0.8}deg)`;
+
+  // 披肩两片：绕脖子挂点轻轻摆（脖子上的叶纹/项链在 topwear 里，不动）
+  const slDeg = Math.sin(t * 0.85) * 0.25 + lookX * 0.35;
+  const srDeg = Math.sin(t * 0.85 + 0.45) * 0.25 + lookX * 0.35;
+  shawlL.style.transform = `rotate(${slDeg}deg)`;
+  shawlR.style.transform = `rotate(${srDeg}deg)`;
+
+  // 眨眼
+  if (now > nextBlink) { blink(); nextBlink = now + 2600 + Math.random() * 3200; }
+  const eyeSy = (now < blinkUntil && mood === 'normal') ? 0.08 : 1;
+  eyesL.style.transform = `scaleY(${eyeSy})`;
+  eyesR.style.transform = `scaleY(${eyeSy})`;
+
+  // 追视：虹膜平移
+  const irisX = Math.max(-1, Math.min(1, mx)) * 3.2;
+  const irisY = Math.max(-1, Math.min(1, my)) * 2.0;
+  document.getElementById('irides_L').style.transform = `translate(${irisX}px, ${irisY}px)`;
+  document.getElementById('irides_R').style.transform = `translate(${irisX}px, ${irisY}px)`;
+
+  // 嘴：说话时开合
+  let open = 0;
+  if (now < talkUntil) open = Math.abs(Math.sin(t * 18)) * 1.6;
+  else open = Math.max(0, Math.sin(t * 0.7)) * 0.25;
+  mouthwrap.style.transform = `scaleY(${1 + open * 0.45}) translateY(${-open * 1.2}px)`;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+
+
+</body></html>

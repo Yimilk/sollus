@@ -1,0 +1,40 @@
+# sollus安全中心 · 内置规则（可自由增删；重新打开安全中心即生效）
+# 原则：只对真正危险的行为告警；配置类 / 普通端口变化不告警（仍进报告）。
+# 字段：when 匹配事件字段；severity: info|low|medium|high|critical；dedup 秒
+- id: NET-001
+  title: 新增高风险监听端口
+  when:
+    kind: net.port.new
+    data.risk_in: [高危暴露, 敏感服务, 全网监听]
+  severity: low
+  action: alert
+  dedup: 600
+  explain: "新增有风险的监听端口 {target.port}（{actor.name}，PID {actor.pid}，{data.risk}）"
+- id: NET-002
+  title: 高危端口暴露到全网
+  when:
+    kind: net.port.listen
+    data.risk: 高危暴露
+  severity: high
+  action: alert
+  dedup: 900
+  explain: "高危服务 {target.port}({data.service}) 监听 {target.ip}：{data.detail}"
+- id: NET-003
+  title: 默认网关 MAC 变化（疑似 ARP 欺骗）
+  when:
+    kind: net.arp.gateway_change
+  severity: high
+  action: alert
+  dedup: 3600
+  explain: "网关 {target.ip} 的 MAC 变为 {data.mac}，请核对"
+- id: NET-004
+  title: 异常外联
+  when:
+    kind: net.connection.new
+    actor.name_not_in: [system, registry, svchost.exe, lsass.exe, services.exe, wininit.exe, csrss.exe, smss.exe, explorer.exe, dwm.exe, conhost.exe, spoolsv.exe, searchindexer.exe, audiodg.exe, dllhost.exe, runtimebroker.exe, sihost.exe, taskhostw.exe, ctfmon.exe, fontcache.exe, chrome.exe, msedge.exe, firefox.exe, opera.exe, brave.exe, python.exe, pythonw.exe, code.exe, devenv.exe, idea64.exe, node.exe, git.exe, ssh.exe, powershell.exe, pwsh.exe, cmd.exe, wechat.exe, weixin.exe, qq.exe, tim.exe, dingtalk.exe, wxwork.exe, telegram.exe, discord.exe, spotify.exe, steam.exe, sogouinput.exe]
+    target.port_not_in: [53, 80, 123, 443, 5353, 1900, 5357, 1080, 7890, 3000, 5000, 8000, 8080, 8443, 8888]
+  severity: medium
+  action: alert
+  dedup: 900
+  explain: "进程 {actor.name} 连接 {target.ip}:{target.port}（{data.status}）"
+# BASE-001（安全基线偏差）已移除：属配置建议，写进报告即可，不作为告警弹窗。
